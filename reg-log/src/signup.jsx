@@ -1,71 +1,84 @@
-import { useState } from "react";
-import './signup.css' ;
-import './index.css' ;
-import Login from "./Login";
-import axios from 'axios' ;
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import './signup.css';
 
+export default function Signup() {
+  const [form, setForm] = useState({ Name: '', Email: '', Age: '', Password: '', confirmPassword: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-function Signup(){
-    const [Name , setName] = useState() ;
-    const[Email , setEmail] = useState() ;
-    const[Age , setAge] = useState() ;
-    const[Password,setPassword] =useState() ;
-    const navigate = useNavigate() ;
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
-    const handelSubmit = (e)=> {
-      e.preventDefault()
-      axios.post('http://localhost:3001/register', {
-    Name,
-    Email,
-    Age,
-    Password})
-      .then(result => console.log(result.data))
-      .catch(err => console.log(err));
-        navigate('/Login')
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+
+    if (form.Password !== form.confirmPassword) {
+      setError('كلمتا المرور غير متطابقتين.');
+      return;
     }
-    return(
-        <>
-     <form class="form-container" id="register-form" onSubmit={handelSubmit}>
-      <h1> SignUp</h1>
-    <div class="div-container">
-      <label for="name">Name</label>
-      <input class="input-box" id="name" type="text" placeholder="enter your name" onChange={(e)=> setName(e.target.value)} required/>
-      <small class="error" id="name-error"></small>
-    </div>
 
-    <div class="div-container">
-      <label for="email">Email</label>
-      <input class="input-box" id="email" type="email" placeholder="enter your email" onChange={(e)=> setEmail(e.target.value)}required />
-      <small class="error" id="email-error"></small>
-    </div>
+    setLoading(true);
+    try {
+      await axios.post('http://localhost:3001/register', {
+        Name: form.Name,
+        Email: form.Email,
+        Age: Number(form.Age),
+        Password: form.Password,
+      });
+      navigate('/login', { state: { registered: true } });
+    } catch (err) {
+      setError(err.response?.data?.message || 'فشل إنشاء الحساب. حاولي مرة أخرى.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    <div class="div-container">
-      <label for="age">Age</label>
-      <input class="input-box" id="age" type="number" placeholder="enter your age" onChange={(e)=>setAge(e.target.value)} required />
-      <small class="error" id="age-error"></small>
-    </div>
+  return (
+    <main className="auth-page">
+      <form className="form-container register-form" onSubmit={handleSubmit}>
+        <div className="form-heading">
+          <span className="form-icon">＋</span>
+          <h1>Create Account</h1>
+          <p>Fill in your details to get started</p>
+        </div>
 
-    <div class="div-container">
-      <label for="password">Password</label>
-      <input class="input-box" id="password" type="password" placeholder="enter password" onChange={(e)=> setPassword(e.target.value)}required />
-      <small class="error" id="password-error"></small>
-    </div>
+        <div className="div-container">
+          <label htmlFor="register-name">Name</label>
+          <input className="input-box" id="register-name" name="Name" type="text"
+            placeholder="Enter your name" value={form.Name} onChange={handleChange} required />
+        </div>
+        <div className="div-container">
+          <label htmlFor="register-email">Email</label>
+          <input className="input-box" id="register-email" name="Email" type="email"
+            placeholder="Enter your email" value={form.Email} onChange={handleChange} required />
+        </div>
+        <div className="div-container">
+          <label htmlFor="register-age">Age</label>
+          <input className="input-box" id="register-age" name="Age" type="number"
+            min="1" placeholder="Enter your age" value={form.Age} onChange={handleChange} required />
+        </div>
+        <div className="div-container">
+          <label htmlFor="register-password">Password</label>
+          <input className="input-box" id="register-password" name="Password" type="password"
+            minLength="6" placeholder="Create a password" value={form.Password} onChange={handleChange} required />
+        </div>
+        <div className="div-container">
+          <label htmlFor="confirm-password">Confirm Password</label>
+          <input className="input-box" id="confirm-password" name="confirmPassword" type="password"
+            placeholder="Confirm your password" value={form.confirmPassword} onChange={handleChange} required />
+        </div>
 
-    <div class="div-container">
-      <label for="confirm-password">Confirm Password</label>
-      <input class="input-box" id="confirm-password" type="password" placeholder="confirm password" required />
-      <small class="error" id="confirm-password-error"></small>
-    </div>
-
-    <button class="button" type="submit">Submit</button>
-    <p class="success" id="success-msg"></p>
-
-    <div class="has-account" >
-      <p>Already have an account? <Link to="/Login"> Login  </Link></p>
-    </div>
-  </form>
-        </>
-    );
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="button" type="submit" disabled={loading}>
+          {loading ? 'Creating account...' : 'Register'}
+        </button>
+        <p className="has-account">Already have an account? <Link to="/login">Login</Link></p>
+      </form>
+    </main>
+  );
 }
-export default Signup ;
