@@ -1,20 +1,34 @@
-import { useState } from 'react'
-import Signup from './signup';
-import './index.css' ;
-import Login from './Login';
-import Profile from './profile';
-import { Routes, Route } from 'react-router-dom';
-import ProtectedRoute from './ProtectedRoute';
-
-function App() {
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Signup from './signup.jsx';
+import Login from './Login.jsx';
+import Profile from './Profile.jsx';
+import ProtectedRoute from './ProtectedRoute.jsx';
+import './index.css';
+import Search from './Search.jsx';
+export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/register" element={<Signup />} />
+      <Route path="/search" element={<Search />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/profile" element={<ProtectedRoute> <Profile /></ProtectedRoute>} />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+  path="/search"
+  element={
+    <ProtectedRoute>
+      <Search />
+    </ProtectedRoute>
+  }
+/>
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
-    
   );
 }
-
-export default App

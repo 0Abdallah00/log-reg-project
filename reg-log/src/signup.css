@@ -1,67 +1,195 @@
-.button{
-    border-radius: 15px ;
-    background-color: #030bf3 ;
-    width: 60%;
-    padding: 16px 16px ;
-    margin: 0px 10px ;
-    border: none ;
-    color: #f4efef;
-    font-size: 16px;
-}
-.button placeholder{
-    color: black;
-}
-.button:hover{
-    background-color: #ffffff  ;
-    cursor: pointer ;
-    color: black;
-}
-.form-container{
-    background: transparent ;
-    border: 2px solid rgba(255,255,255,.2);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 10px rgb(0,0,0,.2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px ;
-    gap: 20px ;
-    border-radius: 15px;
-    width: 150%;
-    max-width: 420px;
-}
-.div-container{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-.div-container label{
-    color: #fff;
-    margin-bottom: 6px;
-}
-.input-box{
-    width: 100%;
-    padding: 16px 18px ;
-    border: 2px solid rgba(255,255,255,.2);
-    border-radius: 15px;
-    text-decoration: none;
-    background: transparent;
-    box-sizing: border-box;
-    color: white;
-}
-.input-box::placeholder{
-    color: #fff;
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 18px;
 }
 
-.has-account{
-    color: #fff;
-    font-size: 14px;
-    text-align: center;
-}
-.has-account a{
-    color: #030bf3;
-    text-decoration: none;
+.form-container, .profile-card {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 34px;
+  color: #fff;
+  background: rgba(13, 24, 54, .58);
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 22px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(18px);
 }
 
-/* ===== Validation messages ===== */
+.register-form {
+  max-width: 480px;
+}
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.form-icon, .profile-avatar {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #637cf5;
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.form-heading h1, .profile-card h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.form-heading p, .profile-description {
+  margin: 0;
+  color: rgba(255, 255, 255, .72);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.div-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.div-container label {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-box {
+  width: 100%;
+  padding: 14px 15px;
+  color: #fff;
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 11px;
+  outline: none;
+  transition: border-color .2s, background .2s;
+}
+
+.input-box::placeholder {
+  color: rgba(255, 255, 255, .55);
+}
+
+.input-box:focus {
+  border-color: #91a3ff;
+  background: rgba(255, 255, 255, .14);
+}
+
+.button {
+  width: 100%;
+  padding: 14px 18px;
+  color: #fff;
+  background: #637cf5;
+  border: 0;
+  border-radius: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.button:hover:not(:disabled) {
+  background: #4d67e5;
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.has-account {
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+  text-align: center;
+  font-size: 14px;
+}
+
+.has-account a {
+  color: #aebaff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.has-account a:hover {
+  text-decoration: underline;
+}
+
+.form-error {
+  margin: 0;
+  padding: 10px 12px;
+  color: #ffe1e1;
+  background: rgba(220, 50, 70, .2);
+  border: 1px solid rgba(255, 150, 160, .35);
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.profile-card {
+  text-align: center;
+  align-items: center;
+  padding: 44px 34px;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.profile-eyebrow {
+  margin: 0;
+  color: #aebaff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.profile-description {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 480px) {
+  .form-container, .profile-card {
+    padding: 26px 20px;
+  }
+
+  .form-heading h1, .profile-card h1 {
+    font-size: 24px;
+
+
+
+.student-result {
+  padding: 15px;
+  margin-top: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: white;
+}
+
+.student-result h3 {
+  margin-top: 0;
+  color: #aebaff;
+}
+
+.student-result p {
+  font-size: 14px;
+}
+  }
+}
